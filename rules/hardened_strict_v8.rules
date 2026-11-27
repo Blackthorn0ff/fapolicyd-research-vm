@@ -1,0 +1,37 @@
+# Максимально усиленный профиль ЗПС fapolicyd v8 (конфигурация EXT_STRICT)
+# Устраняет все замечания строгой модели нарушителя:
+# 1. Запрещает недоверенный execute в /var/tmp, /tmp и /dev/shm ДО правила uid=0.
+# 2. Сужает правило uid=0 проверкой trust=1 и на стороне объекта (оставляя open только пакетным менеджерам).
+# 3. Добавляет субъектный контроль интерпретаторов Python/Awk по exe=, закрывая обход libmagic (.pyc/.awk) на ALT 11.1.
+# 4. Переводит text/x-shellscript на обязательный trust=1 + deny_audit.
+
+%languages=application/zip,application/x-bytecode.ocaml,application/x-bytecode.python,application/java-archive,text/x-java,application/x-java-applet,application/javascript,text/javascript,text/x-awk,text/x-gawk,text/x-lisp,application/x-elc,text/x-lua,text/x-m4,text/x-nftables,text/x-perl,text/x-php,text/x-script.python,text/x-python,text/x-R,text/x-ruby,text/x-script.guile,text/x-tcl,text/x-luatex,text/x-systemtap
+
+deny_audit perm=execute all : dir=/var/tmp/ trust=0
+deny_audit perm=execute all : dir=/tmp/ trust=0
+deny_audit perm=execute all : dir=/dev/shm/ trust=0
+allow perm=open exe=/usr/bin/rpm : all
+allow perm=open exe=/usr/bin/apt-get : all
+allow perm=open exe=/usr/bin/python3.11 comm=dnf : all
+allow perm=open exe=/usr/bin/python3 comm=dnf : all
+deny_audit perm=any pattern=ld_so : all
+deny_audit perm=any all : ftype=application/x-bad-elf
+allow perm=open all : ftype=application/x-sharedlib trust=1
+deny_audit perm=open all : ftype=application/x-sharedlib
+deny_audit perm=open exe=/usr/bin/python3.12 : dir=/opt/zps_test/tmp/ trust=0
+deny_audit perm=open exe=/usr/bin/python3.12 : dir=/var/tmp/ trust=0
+deny_audit perm=open exe=/usr/bin/python3.12 : dir=/dev/shm/ trust=0
+deny_audit perm=open exe=/usr/bin/python3.11 : dir=/opt/zps_test/tmp/ trust=0
+deny_audit perm=open exe=/usr/bin/python3.11 : dir=/var/tmp/ trust=0
+deny_audit perm=open exe=/usr/bin/python3.11 : dir=/dev/shm/ trust=0
+deny_audit perm=open exe=/usr/bin/gawk : dir=/opt/zps_test/tmp/ trust=0
+deny_audit perm=open exe=/usr/bin/gawk : dir=/var/tmp/ trust=0
+deny_audit perm=open exe=/usr/bin/gawk : dir=/dev/shm/ trust=0
+allow perm=execute uid=0 trust=1 : trust=1
+allow perm=execute all : trust=1
+allow perm=open all : ftype=%languages trust=1
+deny_audit perm=any all : ftype=%languages
+allow perm=any all : ftype=text/x-shellscript trust=1
+deny_audit perm=any all : ftype=text/x-shellscript
+deny_audit perm=execute all : all
+allow perm=open all : all

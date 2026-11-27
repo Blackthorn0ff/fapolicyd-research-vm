@@ -66,19 +66,19 @@ def make_fig1_dag():
 def make_fig2_ofat():
     rows = read_csv("perf_ofat_raw.csv")
     cfgs = [
-        ("K1_NONE_8191",   "К1\\nnone\\nC=8191",        BLUE),
-        ("K2_SIZE_8191",   "К2\\nsize\\nC=8191",        BLUE),
-        ("K3_SHA_8191",    "К3\\nsha256\\nC=8191",      GREEN),
-        ("K4_SHA_1024",    "К4\\nsha256\\nC=1024",      GREEN),
-        ("K5_SHA_128",     "К5\\nsha256\\nC=128",       ORANGE),
-        ("K6_SHA_128_OPT", "К6\\nsha256\\nπ*, C=128",   PURPLE),
-        ("K7_SHA_128_Q64", "К7\\nsha256\\nQ=64, C=128", ORANGE),
+        ("K1_NONE_8191",   "К1\nnone\nC=8191",        BLUE),
+        ("K2_SIZE_8191",   "К2\nsize\nC=8191",        BLUE),
+        ("K3_SHA_8191",    "К3\nsha256\nC=8191",      GREEN),
+        ("K4_SHA_1024",    "К4\nsha256\nC=1024",      GREEN),
+        ("K5_SHA_128",     "К5\nsha256\nC=128",       ORANGE),
+        ("K6_SHA_128_OPT", "К6\nsha256\nπ*, C=128",   PURPLE),
+        ("K7_SHA_128_Q64", "К7\nsha256\nQ=64, C=128", ORANGE),
     ]
 
     fig, axes = plt.subplots(1, 2, figsize=(11.4, 3.5), dpi=300, facecolor="white")
     titles = [
-        ("alt11", "ALT Server 11.1 (fapolicyd 1.3.3) (n = 30 серий)", 390),
-        ("redos8", "РЕД ОС 8 (fapolicyd 1.6) (n = 30 серий)", 690),
+        ("alt11", "ALT Server 11.1 (fapolicyd 1.3.3) (n = 30 серий)", 385),
+        ("redos8", "РЕД ОС 8 (fapolicyd 1.6) (n = 30 серий)", 665),
     ]
 
     for idx, (os_key, title, ymax) in enumerate(titles):

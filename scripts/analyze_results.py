@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
 Полная статистическая верификация экспериментальных результатов статьи:
-1. Таблица 4: оценка 30 сценариев обхода (240 вердиктов в режиме enforcing) — TP, FP, FN, Prec, Rec, F1.
+1. Таблица 4: оценка 30 сценариев обхода в 5 профилях (300 вердиктов в режиме enforcing) — TP, FP, FN, Prec, Rec, F1.
 2. Таблица 5: однофакторный бенчмарк К1–К7 (420 зачётных серий) — среднее, SD, медиана, IQR, 95 % ДИ,
    тест Левена, ANOVA Уэлча, критерий Краскела – Уоллиса и все m = 21 попарные проверки (t Уэлча и
    Манна – Уитни) с полной поправкой Холма – Бонферрони.
+3. Таблица 6: стресс-тест переполнения очереди событий q_size при 64 конкурентных потоках.
 """
 import argparse
 import csv
@@ -60,15 +61,17 @@ def holm_adjust(pvals):
 
 def evaluate_probes(probes_path: Path):
     rows = read_csv(probes_path)
-    print("=== Таблица 4. Качество политики ЗПС на 30 сценариях (240 проверок) ===")
+    print(f"=== Таблица 4. Качество политики ЗПС на 30 сценариях ({len(rows)} проверок) ===")
     print(f"{'Среда':<15}{'Конфигурация':<16}{'TP':>4}{'FP':>4}{'FN':>4}{'Prec':>8}{'Rec':>8}{'F1':>8}{'DoS':>5}")
     out_rows = []
+    present_cfgs = [c for c in ("STD_NONE", "STD_SIZE", "STD_SHA256", "EXT_HARDENED", "EXT_STRICT")
+                    if any(r["config"] == c for r in rows)]
     for scope_lbl, pred in (
-        ("Все ВМ (60)", lambda r: True),
-        ("ALT 11.1 (30)", lambda r: r["base"] == "alt11"),
-        ("РЕД ОС 8 (30)", lambda r: r["base"] == "redos8"),
+        ("Все ВМ", lambda r: True),
+        ("ALT 11.1", lambda r: r["base"] == "alt11"),
+        ("РЕД ОС 8", lambda r: r["base"] == "redos8"),
     ):
-        for cfg in ("STD_NONE", "STD_SIZE", "STD_SHA256", "EXT_HARDENED"):
+        for cfg in present_cfgs:
             sub = [r for r in rows if pred(r) and r["config"] == cfg]
             tp = sum(1 for r in sub if r["expected"] == "DENY" and r["actual"] == "DENY")
             fp = sum(1 for r in sub if r["expected"] == "ALLOW" and r["actual"] == "DENY")
@@ -178,6 +181,12 @@ def main():
     a = ap.parse_args()
     evaluate_probes(Path(a.probes))
     evaluate_ofat(Path(a.perf))
+    q_path = ROOT / "results" / "queue_stress.csv"
+    if q_path.exists():
+        print("\n=== Стресс-тест межпоточной очереди буферизации q_size (Т12, 64 потока) ===")
+        for r in read_csv(q_path):
+            print(f"  {r['os_name']:6s} q_size={int(r['q_size']):3d}: max_depth={int(r['max_queue_depth']):3d}, "
+                  f"avg={float(r['avg_latency_us']):7.2f} мкс, client_err={r['client_errors']}, denied={r['daemon_denied']}")
 
 
 if __name__ == "__main__":
