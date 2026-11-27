@@ -1,0 +1,7 @@
+base,component,issue_id,reason,active
+alt11,rpmdb_backend,ALT_MD5_DIGEST,"В rpmdb ALT Server 11.1 (apt-rpm) все 23 815 записей содержат MD5-дайджесты (FILEDIGESTALGO=(none)): при integrity=none база работает штатно, но при integrity=sha256 все пакетные объекты получают trust=0 (DoS) — решается наполнением /etc/fapolicyd/trust.d/ хешами SHA-256",1
+alt11,libmagic_ftype,ALT_PY312_AWK_FTYPE,"В ALT Server 11.1 байткод Python 3.12 (.pyc) определяется libmagic как application/octet-stream, а .awk — как text/plain, обходя макрос %languages",1
+alt11,default_rules,RULE_13_SHELL_UNTRUSTED,"Штатное правило allow perm=any all : ftype=text/x-shellscript не проверяет trust=1 и пропускает недоверенные shell-скрипты",1
+alt11,default_rules,RULE_01_ROOT_VARTMP,"Штатное правило № 1 (allow perm=any uid=0 : dir=/var/tmp/) разрешает запуск недоверенных файлов из /var/tmp",1
+redos8,default_rules,RULE_12_SHELL_UNTRUSTED,"В fapolicyd-1.6 (РЕД ОС 8) штатное правило № 12 разрешает ftype=text/x-shellscript без проверки trust=1",1
+redos8,default_rules,RULE_01_ROOT_VARTMP,"В fapolicyd-1.6 (РЕД ОС 8) штатное правило № 1 разрешает uid=0 доступ к /var/tmp без проверки trust=1",1

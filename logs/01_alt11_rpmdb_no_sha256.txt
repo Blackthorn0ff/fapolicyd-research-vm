@@ -1,0 +1,58 @@
+=== OS: alt11 | KERNEL: 6.12.74-6.12-alt1 ===
+PRETTY_NAME="ALT Server 11.1 (Mendelevium)"
+=== RPMDB DIGEST SAMPLE (15 FILES) ===
+/usr/bin/time|c449769eaa1b84a84f738d292ea61c7c|(none)
+/lib64/libpcre2-16.so.0||(none)
+/lib64/libpcre2-16.so.0.14.0|b8e865a637a7c3d54059d8cd6208d4b0|(none)
+/lib64/libpcre2-32.so.0||(none)
+/lib64/libpcre2-32.so.0.14.0|8d91354f8268c732df5913106d5914ef|(none)
+/lib64/libpcre2-8.so.0||(none)
+/lib64/libpcre2-8.so.0.14.0|6a57a447af094f3dc866495ecd15f3d7|(none)
+/lib64/libpcre2-posix.so.3||(none)
+/lib64/libpcre2-posix.so.3.0.6|3b108455c792281ce14272c3091b465a|(none)
+/usr/bin/hostinfo|9ad88d78c7ba0555c6d6c75530b011f4|(none)
+/usr/bin/resolve|7d932c3d2fc2953b557f2056e0229142|(none)
+/lib64/libdb-4.7.so|b8a90c718e1a63e8234b1c5c7680034f|(none)
+/usr/lib64/libtalloc.so.2||(none)
+/usr/lib64/libtalloc.so.2.4.2|2f62ede56b663ea1d4a5ad7d6cc497cc|(none)
+/lib64/libproc2.so.1||(none)
+=== FAPOLICYD PERMISSIVE START (RPMDB ONLY) ===
+11/20/26 20:29:00 [ [33mWARNING[0m ]: No SHA256 for /usr/bin/time
+11/20/26 20:29:00 [ [33mWARNING[0m ]: No SHA256 for /lib64/libpcre2-16.so.0.14.0
+11/20/26 20:29:00 [ [33mWARNING[0m ]: No SHA256 for /lib64/libpcre2-32.so.0.14.0
+11/20/26 20:29:00 [ [33mWARNING[0m ]: No SHA256 for /lib64/libpcre2-8.so.0.14.0
+11/20/26 20:29:00 [ [33mWARNING[0m ]: No SHA256 for /lib64/libpcre2-posix.so.3.0.6
+11/20/26 20:29:00 [ [33mWARNING[0m ]: No SHA256 for /usr/bin/hostinfo
+11/20/26 20:29:00 [ [33mWARNING[0m ]: No SHA256 for /usr/bin/resolve
+11/20/26 20:29:00 [ [33mWARNING[0m ]: No SHA256 for /lib64/libdb-4.7.so
+11/20/26 20:29:00 [ [33mWARNING[0m ]: No SHA256 for /usr/lib64/libtalloc.so.2.4.2
+11/20/26 20:29:00 [ [33mWARNING[0m ]: No SHA256 for /lib64/libproc2.so.1.0.1
+11/20/26 20:29:00 [ [33mWARNING[0m ]: No SHA256 for /usr/lib64/python3/site-packages/_dbus_bindings.cpython-312.so
+11/20/26 20:29:00 [ [33mWARNING[0m ]: No SHA256 for /usr/lib64/python3/site-packages/_dbus_glib_bindings.cpython-312.so
+11/20/26 20:29:00 [ [33mWARNING[0m ]: No SHA256 for /usr/lib64/python3/site-packages/dbus/__init__.py
+11/20/26 20:29:00 [ [33mWARNING[0m ]: No SHA256 for /usr/lib64/python3/site-packages/dbus/__pycache__/__init__.cpython-312.opt-1.pyc
+11/20/26 20:29:00 [ [33mWARNING[0m ]: No SHA256 for /usr/lib64/python3/site-packages/dbus/__pycache__/__init__.cpython-312.opt-2.pyc
+TOTAL_NO_SHA256=23815
+TRUST_DB_ENTRIES=23815
+rpmdb /bin/basename 35232 b7af137489a0e3a148aece69f4ab5948
+rpmdb /bin/bash5 1039416 3439ec6b26811989e38e0be4f7fe4c93
+rpmdb /bin/bzip2 43272 e8f0e3b22421a57d07661fba7bb121c3
+rpmdb /bin/bzip2recover 18704 206c35f1692e791dcb5144ddde22291b
+rpmdb /bin/cat 35184 6dbf8375908140c3e1651ec0034979b2
+=== DEFAULT RULES ===
+-> %languages=application/x-bytecode.ocaml,application/x-bytecode.python,application/java-archive,text/x-java,application/x-java-applet,application/javascript,text/javascript,text/x-awk,text/x-gawk,text/x-lisp,application/x-elc,text/x-lua,text/x-m4,text/x-nftables,text/x-perl,text/x-php,text/x-python,text/x-R,text/x-ruby,text/x-script.guile,text/x-tcl,text/x-luatex,text/x-systemtap
+1. allow perm=any uid=0 : dir=/var/tmp/
+2. allow perm=any uid=0 trust=1 : all
+3. allow perm=open exe=/usr/bin/rpm : all
+4. allow perm=open exe=/usr/bin/apt-get : all
+5. allow perm=open exe=/usr/bin/python3 comm=dnf : all
+6. deny_audit perm=any pattern=ld_so : all
+7. deny_audit perm=any all : ftype=application/x-bad-elf
+8. allow perm=open all : ftype=application/x-sharedlib trust=1
+9. deny_audit perm=open all : ftype=application/x-sharedlib
+10. allow perm=execute all : trust=1
+11. allow perm=open all : ftype=%languages trust=1
+12. deny_audit perm=any all : ftype=%languages
+13. allow perm=any all : ftype=text/x-shellscript
+14. deny_audit perm=execute all : all
+15. allow perm=open all : all

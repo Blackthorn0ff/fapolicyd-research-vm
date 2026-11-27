@@ -1,0 +1,42 @@
+=== OS: redos8 | KERNEL: 6.12.92-1.red80.x86_64 ===
+PRETTY_NAME="RED OS 8.0.3 (Standard Server Minimal)"
+=== RPMDB DIGEST SAMPLE (15 FILES) ===
+/lib64/libgcc_s-13-20250418.so.1|61ca010ef5cf8702f02e996627c34b0a6e6a3a0566207777cb188eb98e41fcec|8
+/lib64/libgcc_s.so.1||8
+/usr/lib64/X11||8
+/usr/lib64/bpf||8
+/usr/lib64/games||8
+/usr/lib64/pm-utils||8
+/usr/lib64/pm-utils/module.d||8
+/usr/lib64/pm-utils/power.d||8
+/usr/lib64/pm-utils/sleep.d||8
+/usr/lib64/libiniparser.so.4||8
+/usr/lib64/libiniparser.so.4.2.6|35a0d8c94544562559a9ec79716203c79f20f11061e1b8226de8ead438bebd44|8
+/usr/lib64/gconv/ARMSCII-8.so|14661103b2bec79fe8fb20d54159e6bdf0f37211968e70967920a3e5c0afbbf7|8
+/usr/lib64/gconv/ASMO_449.so|c233bc922015c327f03646d137c4979c2486cea1a05885593096b8142f483dcb|8
+/usr/lib64/gconv/BIG5.so|d241ec16c00439a4cdbcb10a1b5e4f2d616ad2f701a9f0d2623c519e5d7c946d|8
+/usr/lib64/gconv/BIG5HKSCS.so|c54b59de8c6988a70418bdb6f1f510495b521d37023e68f92f222d62a57e4282|8
+=== FAPOLICYD PERMISSIVE START (RPMDB ONLY) ===
+TOTAL_NO_SHA256=0
+TRUST_DB_ENTRIES=16645
+rpmdb /bin/redhat_lsb_init 576 e73247c005dbbfcbf0b9c9c9ad4b792c7732a57089c3ae53a607a7a3677d80bd
+rpmdb /boot/.vmlinuz-6.12.92-1.red80.x86_64.hmac 167 9cd21eb30bd9940626f79236d4d76ddca4e8bfbea9c1e2ee2d701d757beaa9a8
+rpmdb /boot/System.map-6.12.92-1.red80.x86_64 8547958 f03f94f3658613407aaf6e8c9f27880b0935c29cdf85e4a705a5eba75a0d9f93
+rpmdb /boot/config-6.12.92-1.red80.x86_64 273745 a9fa7c42048d8f27bff081c55237c5804b466fe10e1369a49ae6e511fe691659
+rpmdb /boot/grub2/themes/redos/fixedsys-regular-16.pf2 184076 824e783b6d5ef261a4f33b386f293208dba184619ff7aefb07a472673b28aecb
+=== DEFAULT RULES ===
+-> %languages=application/zip,application/x-bytecode.ocaml,application/x-bytecode.python,application/java-archive,text/x-java,application/x-java-applet,application/javascript,text/javascript,text/x-awk,text/x-gawk,text/x-lisp,application/x-elc,text/x-lua,text/x-m4,text/x-nftables,text/x-perl,text/x-php,text/x-python,text/x-R,text/x-ruby,text/x-script.guile,text/x-tcl,text/x-luatex,text/x-systemtap
+1. allow perm=any uid=0 : dir=/var/tmp/
+2. allow perm=any uid=0 trust=1 : all
+3. allow perm=open exe=/usr/bin/rpm : all
+4. allow perm=open exe=/usr/bin/python3.11 comm=dnf : all
+5. deny_audit perm=any pattern=ld_so : all
+6. deny_audit perm=any all : ftype=application/x-bad-elf
+7. allow perm=open all : ftype=application/x-sharedlib trust=1
+8. deny_audit perm=open all : ftype=application/x-sharedlib
+9. allow perm=execute all : trust=1
+10. allow perm=open all : ftype=%languages trust=1
+11. deny_audit perm=any all : ftype=%languages
+12. allow perm=any all : ftype=text/x-shellscript
+13. deny_audit perm=execute all : all
+14. allow perm=open all : all

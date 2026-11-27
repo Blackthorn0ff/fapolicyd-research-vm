@@ -1,0 +1,15 @@
+11/20/26 21:16:22 [ [34mDEBUG[0m ]: Inter-thread max queue depth 4
+11/20/26 21:16:22 [ [34mDEBUG[0m ]: Allowed accesses: 22491
+11/20/26 21:16:22 [ [34mDEBUG[0m ]: Denied accesses: 0
+11/20/26 21:16:22 [ [34mDEBUG[0m ]: Subject cache size: 4099
+11/20/26 21:16:22 [ [34mDEBUG[0m ]: Subject slots in use: 1985 (48%)
+11/20/26 21:16:22 [ [34mDEBUG[0m ]: Subject hits: 20506
+11/20/26 21:16:22 [ [34mDEBUG[0m ]: Subject misses: 1985
+11/20/26 21:16:22 [ [34mDEBUG[0m ]: Subject collisions: 0
+11/20/26 21:16:22 [ [34mDEBUG[0m ]: Subject evictions: 0 (0%)
+11/20/26 21:16:22 [ [34mDEBUG[0m ]: Object cache size: 128
+11/20/26 21:16:22 [ [34mDEBUG[0m ]: Object slots in use: 118 (92%)
+11/20/26 21:16:22 [ [34mDEBUG[0m ]: Object hits: 22373
+11/20/26 21:16:22 [ [34mDEBUG[0m ]: Object misses: 5000
+11/20/26 21:16:22 [ [34mDEBUG[0m ]: Object collisions: 4882
+11/20/26 21:16:22 [ [34mDEBUG[0m ]: Object evictions: 4882 (21%)

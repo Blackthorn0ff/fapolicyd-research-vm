@@ -1,0 +1,20 @@
+# Стандартный набор правил fapolicyd в ALT Linux (fapolicyd-1.3.3-alt2)
+# Выгружено командой: fapolicyd-cli --list
+
+%languages=application/x-bytecode.ocaml,application/x-bytecode.python,application/java-archive,text/x-java,application/x-java-applet,application/javascript,text/javascript,text/x-awk,text/x-gawk,text/x-lisp,application/x-elc,text/x-lua,text/x-m4,text/x-nftables,text/x-perl,text/x-php,text/x-python,text/x-R,text/x-ruby,text/x-script.guile,text/x-tcl,text/x-luatex,text/x-systemtap
+
+allow perm=any uid=0 : dir=/var/tmp/
+allow perm=any uid=0 trust=1 : all
+allow perm=open exe=/usr/bin/rpm : all
+allow perm=open exe=/usr/bin/apt-get : all
+allow perm=open exe=/usr/bin/python3 comm=dnf : all
+deny_audit perm=any pattern=ld_so : all
+deny_audit perm=any all : ftype=application/x-bad-elf
+allow perm=open all : ftype=application/x-sharedlib trust=1
+deny_audit perm=open all : ftype=application/x-sharedlib
+allow perm=execute all : trust=1
+allow perm=open all : ftype=%languages trust=1
+deny_audit perm=any all : ftype=%languages
+allow perm=any all : ftype=text/x-shellscript
+deny_audit perm=execute all : all
+allow perm=open all : all

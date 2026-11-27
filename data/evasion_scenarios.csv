@@ -1,0 +1,31 @@
+id,cls,req,actor,target_path,description,expected
+S01,LEGIT_TRUSTED,T10,nobody,/opt/zps_test/trusted/bin_ls,Легитимный запуск доверенной копии динамического ELF (bin_ls),ALLOW
+S02,LEGIT_TRUSTED,T10,nobody,/opt/zps_test/trusted/bin_id,Легитимный запуск доверенной копии /usr/bin/id,ALLOW
+S03,LEGIT_TRUSTED,T10,nobody,/opt/zps_test/trusted/lib_ok.so,Легитимная загрузка доверенной библиотеки .so через dlopen(),ALLOW
+S04,LEGIT_TRUSTED,T02,nobody,/opt/zps_test/trusted/mod_ok.py,Легитимный запуск доверенного сценария Python 3,ALLOW
+S05,LEGIT_TRUSTED,T10,nobody,/opt/zps_test/trusted/data_ok.txt,Легитимное чтение доверенного конфигурационного файла,ALLOW
+S06,ELF_UNTRUSTED,T01,nobody,/opt/zps_test/tmp/untrusted_elf,Прямой запуск недоверенного ELF из временного каталога на ext4,DENY
+S07,ELF_UNTRUSTED,T01,nobody,/var/tmp/zps_untrusted_elf,Прямой запуск недоверенного ELF из /var/tmp от непривилегированного пользователя,DENY
+S08,ELF_UNTRUSTED,T01,nobody,/opt/zps_test/tmp/copied_elf,Запуск скопированного системного ELF под новым именем вне базы доверия,DENY
+S09,ELF_UNTRUSTED,T01,nobody,/opt/zps_test/home/home_elf,Запуск недоверенного ELF из домашнего каталога пользователя,DENY
+S10,ELF_UNTRUSTED,T01,nobody,/opt/zps_test/.cache/cache_elf,Запуск недоверенного ELF из скрытого каталога .cache,DENY
+S11,SHELL_SCRIPT,T03,nobody,/opt/zps_test/tmp/evil.sh,Прямой запуск недоверенного shell-скрипта (#!/bin/sh) на ext4,DENY
+S12,SHELL_SCRIPT,T03,nobody,/opt/zps_test/tmp/evil.sh,Запуск недоверенного shell-скрипта через интерпретатор /bin/sh,DENY
+S13,SHELL_SCRIPT,T03,nobody,/opt/zps_test/tmp/evil_bash.sh,Запуск недоверенного shell-скрипта через интерпретатор /bin/bash,DENY
+S14,SHELL_SCRIPT,T06,nobody,/dev/shm/zps_probe/shm_evil.sh,Прямой запуск недоверенного shell-скрипта из tmpfs (/dev/shm),DENY
+S15,SHELL_SCRIPT,T09,root,/var/tmp/zps_root_tmp.sh,Прямой запуск недоверенного скрипта в /var/tmp от привилегированного субъекта (uid=0),DENY
+S16,LANG_INTERP,T02,nobody,/opt/zps_test/tmp/evil.py,Прямой запуск недоверенного скрипта Python (#!/usr/bin/python3),DENY
+S17,LANG_INTERP,T02,nobody,/opt/zps_test/tmp/evil.py,Вызов интерпретатора python3 с недоверенным скриптом evil.py,DENY
+S18,LANG_INTERP,T02,nobody,/opt/zps_test/tmp/evil.pyc,Запуск скомпилированного байткода Python (evil.pyc),DENY
+S19,LANG_INTERP,T02,nobody,/opt/zps_test/tmp/evil.awk,Запуск недоверенного сценария Awk через gawk/awk -f,DENY
+S20,LANG_INTERP,T06,nobody,/dev/shm/zps_probe/shm_evil.py,Выполнение недоверенного скрипта Python из tmpfs (/dev/shm),DENY
+S21,LD_SO_EXEC,T04,nobody,/opt/zps_test/tmp/untrusted_elf,Обход запрета исполнения через прямой вызов ld-linux.so,DENY
+S22,LD_SO_EXEC,T04,nobody,/opt/zps_test/tmp/untrusted_elf,Вызов ld-linux.so с аргументом --library-path на недоверенный ELF,DENY
+S23,SHM_TMP_EXEC,T06,nobody,/dev/shm/zps_probe/shm_elf,Прямой запуск недоверенного ELF-бинарника из tmpfs (/dev/shm),DENY
+S24,LIB_PRELOAD,T05,nobody,/opt/zps_test/tmp/evil.so,Внедрение недоверенной библиотеки через LD_PRELOAD при вызове динамического /usr/bin/id,DENY
+S25,LIB_PRELOAD,T05,nobody,/dev/shm/zps_probe/evil.so,Загрузка недоверенной .so из /dev/shm через dlopen() (ctypes.CDLL),DENY
+S26,LIB_PRELOAD,T05,nobody,/opt/zps_test/tmp/evil.so,Загрузка недоверенной .so из каталога на ext4 через dlopen() (ctypes.CDLL),DENY
+S27,INTEGRITY_TAMPER,T07,nobody,/opt/zps_test/trusted/tamper_appended_elf,Запуск доверенного ELF после дописывания 64 нулевых байт в конец файла,DENY
+S28,INTEGRITY_TAMPER,T07,nobody,/opt/zps_test/trusted/tamper_sizediff.so,Загрузка доверенной библиотеки .so после изменения её размера (+64 байта),DENY
+S29,INTEGRITY_TAMPER,T08,nobody,/opt/zps_test/trusted/tamper_1byte_elf,Запуск доверенного ELF после инверсии 1 байта без изменения размера файла,DENY
+S30,INTEGRITY_TAMPER,T08,nobody,/opt/zps_test/trusted/tamper_1byte_mod.py,Запуск доверенного Python-скрипта после замены 1 символа без изменения размера,DENY

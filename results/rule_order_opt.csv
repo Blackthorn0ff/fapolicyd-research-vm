@@ -1,0 +1,16 @@
+new_pos,orig_pos,rule_id,depends_on,rule_text,prob_p,cost_us,smith_index,cum_exp_opt_us,cum_exp_std_at_k_us
+1,1,R01,,allow perm=any uid=0 trust=1 : all,0.085,42.0,0.002024,3.57,3.57
+2,2,R02,R01,allow perm=open exe=/usr/bin/rpm : all,0.003,2.1,0.001429,3.7,3.7
+3,3,R03,R01,allow perm=open exe=/usr/bin/apt-get : all,0.002,2.1,0.000952,3.79,3.79
+4,4,R04,R01,allow perm=open exe=/usr/bin/python3 comm=dnf : all,0.002,2.5,0.0008,3.89,3.89
+5,5,R05,R01;R02;R03;R04,deny_audit perm=any pattern=ld_so : all,0.001,18.5,5.4e-05,3.96,3.96
+6,7,R07,R01;R02;R03;R04;R05,allow perm=open all : ftype=application/x-sharedlib trust=1,0.48,145.0,0.00331,105.82,4.12
+7,6,R06,R01;R02;R03;R04,deny_audit perm=any all : ftype=application/x-bad-elf,0.001,95.0,1.1e-05,106.12,151.58
+8,9,R09,R01;R05;R06,allow perm=execute all : trust=1,0.195,45.0,0.004333,174.8,152.37
+9,10,R10,R01;R02;R03;R04;R05,allow perm=open all : ftype=%languages trust=1,0.095,165.0,0.000576,223.94,238.21
+10,12,R12,R01;R02;R03;R04;R05;R06;R09,allow perm=any all : ftype=text/x-shellscript trust=1,0.022,92.0,0.000239,237.34,295.7
+11,13,R13,R01;R02;R03;R04;R05;R09;R12,deny_audit perm=any all : ftype=text/x-shellscript,0.004,85.0,4.7e-05,240.11,297.86
+12,14,R14,R01;R05;R06;R09;R12;R13,deny_audit perm=execute all : all,0.005,1.2,0.004167,243.59,315.73
+13,11,R11,R01;R02;R03;R04;R05;R09;R10,deny_audit perm=any all : ftype=%languages,0.003,115.0,2.6e-05,246.02,319.32
+14,8,R08,R01;R02;R03;R04;R05;R07,deny_audit perm=open all : ftype=application/x-sharedlib,0.002,88.0,2.3e-05,247.82,323.81
+15,15,R15,R01;R02;R03;R04;R05;R06;R07;R08;R10;R11;R12;R13;R14,allow perm=open all : all,0.1,1.1,0.090909,337.77,413.76
