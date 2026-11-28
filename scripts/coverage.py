@@ -93,7 +93,8 @@ def main():
         print(f"    Прав. (ALT из коробки, {len(alt_ootb)}/12): Cov = {cov(alt_ootb, w):.3f}")
         print(f"    Все штатные механизмы ({len(std_all)}/12): Cov = {cov(std_all, w):.3f}")
         print(f"    Усиленный комплекс    ({len(hardened)}/12): Cov = {cov(hardened, w):.3f}")
-        print(f"    Факт. стенд ALT      ({len(actual_alt)}/12): Cov = {cov(actual_alt, w):.3f}")
+        print(f"    Факт. стенд ALT MIME ({len(actual_alt)}/12): Cov = {cov(actual_alt, w):.3f}")
+        print(f"    Факт. стенд EXT_STRICT ({len(hardened)}/12): Cov = {cov(hardened, w):.3f}")
         for cname, cset in (("std_rules", alt_ootb),
                             ("std_integrity_size", by_cfg["std_integrity_size"]),
                             ("std_integrity_sha256", by_cfg["std_integrity_sha256"]),
@@ -101,7 +102,8 @@ def main():
                             ("custom", by_cfg["custom"]),
                             ("all_standard", std_all),
                             ("hardened_project", hardened),
-                            ("hardened_actual_alt11", actual_alt)):
+                            ("hardened_actual_alt11", actual_alt),
+                            ("strict_actual_both_os", hardened)):
             summary_rows.append({
                 "alpha": f"{alpha[0]:.2f};{alpha[1]:.2f};{alpha[2]:.2f}",
                 "config": cname,

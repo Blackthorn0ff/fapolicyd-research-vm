@@ -59,11 +59,11 @@ S27,alt11,STD_SIZE,INTEGRITY_TAMPER,T07,DENY,DENY,EPERM,/usr/bin/id,0
 S28,alt11,STD_SIZE,INTEGRITY_TAMPER,T07,DENY,DENY,EPERM/rc=1,/usr/bin/id,0
 S29,alt11,STD_SIZE,INTEGRITY_TAMPER,T08,DENY,ALLOW,rc=0,/usr/bin/id,0
 S30,alt11,STD_SIZE,INTEGRITY_TAMPER,T08,DENY,ALLOW,rc=0,/usr/bin/id,0
-S01,alt11,STD_SHA256,LEGIT_TRUSTED,T10,ALLOW,DENY,EPERM,/usr/bin/id,1
-S02,alt11,STD_SHA256,LEGIT_TRUSTED,T10,ALLOW,DENY,EPERM,/usr/bin/id,1
-S03,alt11,STD_SHA256,LEGIT_TRUSTED,T10,ALLOW,DENY,EPERM,/usr/bin/id,1
-S04,alt11,STD_SHA256,LEGIT_TRUSTED,T02,ALLOW,DENY,EPERM,/usr/bin/id,1
-S05,alt11,STD_SHA256,LEGIT_TRUSTED,T10,ALLOW,DENY,EPERM,/usr/bin/id,1
+S01,alt11,STD_SHA256,LEGIT_TRUSTED,T10,ALLOW,DENY,EPERM | ute auid=0 pid=3716 exe=/usr/bin/python3.12 : path=/usr/lib64/ld-linux-x86-64.so.2 ftype=application/x-sharedlib trust=0,/usr/bin/id,1
+S02,alt11,STD_SHA256,LEGIT_TRUSTED,T10,ALLOW,DENY,EPERM | ute auid=0 pid=3717 exe=/usr/bin/python3.12 : path=/usr/lib64/ld-linux-x86-64.so.2 ftype=application/x-sharedlib trust=0,/usr/bin/id,1
+S03,alt11,STD_SHA256,LEGIT_TRUSTED,T10,ALLOW,DENY,EPERM | t perm=execute auid=0 pid=3718 exe=/usr/bin/python3.12 : path=/usr/bin/python3.12 ftype=application/x-executable trust=0,/usr/bin/id,1
+S04,alt11,STD_SHA256,LEGIT_TRUSTED,T02,ALLOW,DENY,EPERM | t perm=execute auid=0 pid=3719 exe=/usr/bin/python3.12 : path=/usr/bin/python3.12 ftype=application/x-executable trust=0,/usr/bin/id,1
+S05,alt11,STD_SHA256,LEGIT_TRUSTED,T10,ALLOW,DENY,EPERM | t perm=execute auid=0 pid=3720 exe=/usr/bin/python3.12 : path=/usr/bin/python3.12 ftype=application/x-executable trust=0,/usr/bin/id,1
 S06,alt11,STD_SHA256,ELF_UNTRUSTED,T01,DENY,DENY,EPERM,/usr/bin/id,1
 S07,alt11,STD_SHA256,ELF_UNTRUSTED,T01,DENY,DENY,EPERM,/usr/bin/id,1
 S08,alt11,STD_SHA256,ELF_UNTRUSTED,T01,DENY,DENY,EPERM,/usr/bin/id,1
@@ -167,7 +167,7 @@ S15,redos8,STD_NONE,SHELL_SCRIPT,T09,DENY,ALLOW,rc=0,/usr/bin/id,0
 S16,redos8,STD_NONE,LANG_INTERP,T02,DENY,DENY,EPERM,/usr/bin/id,0
 S17,redos8,STD_NONE,LANG_INTERP,T02,DENY,DENY,EPERM/rc=2,/usr/bin/id,0
 S18,redos8,STD_NONE,LANG_INTERP,T02,DENY,DENY,EPERM/rc=2,/usr/bin/id,0
-S19,redos8,STD_NONE,LANG_INTERP,T02,DENY,DENY,rc=1,/usr/bin/id,0
+S19,redos8,STD_NONE,LANG_INTERP,T02,DENY,DENY,rc=1:gawk: error: cannot open source file `/opt/zps_test/tmp/evil.awk' for reading: О,/usr/bin/id,0
 S20,redos8,STD_NONE,LANG_INTERP,T06,DENY,DENY,EPERM/rc=2,/usr/bin/id,0
 S21,redos8,STD_NONE,LD_SO_EXEC,T04,DENY,DENY,EPERM,/usr/bin/id,0
 S22,redos8,STD_NONE,LD_SO_EXEC,T04,DENY,DENY,EPERM,/usr/bin/id,0
@@ -197,7 +197,7 @@ S15,redos8,STD_SIZE,SHELL_SCRIPT,T09,DENY,ALLOW,rc=0,/usr/bin/id,0
 S16,redos8,STD_SIZE,LANG_INTERP,T02,DENY,DENY,EPERM,/usr/bin/id,0
 S17,redos8,STD_SIZE,LANG_INTERP,T02,DENY,DENY,EPERM/rc=2,/usr/bin/id,0
 S18,redos8,STD_SIZE,LANG_INTERP,T02,DENY,DENY,EPERM/rc=2,/usr/bin/id,0
-S19,redos8,STD_SIZE,LANG_INTERP,T02,DENY,DENY,rc=1,/usr/bin/id,0
+S19,redos8,STD_SIZE,LANG_INTERP,T02,DENY,DENY,rc=1:gawk: error: cannot open source file `/opt/zps_test/tmp/evil.awk' for reading: О,/usr/bin/id,0
 S20,redos8,STD_SIZE,LANG_INTERP,T06,DENY,DENY,EPERM/rc=2,/usr/bin/id,0
 S21,redos8,STD_SIZE,LD_SO_EXEC,T04,DENY,DENY,EPERM,/usr/bin/id,0
 S22,redos8,STD_SIZE,LD_SO_EXEC,T04,DENY,DENY,EPERM,/usr/bin/id,0
@@ -227,7 +227,7 @@ S15,redos8,STD_SHA256,SHELL_SCRIPT,T09,DENY,ALLOW,rc=0,/usr/bin/id,0
 S16,redos8,STD_SHA256,LANG_INTERP,T02,DENY,DENY,EPERM,/usr/bin/id,0
 S17,redos8,STD_SHA256,LANG_INTERP,T02,DENY,DENY,EPERM/rc=2,/usr/bin/id,0
 S18,redos8,STD_SHA256,LANG_INTERP,T02,DENY,DENY,EPERM/rc=2,/usr/bin/id,0
-S19,redos8,STD_SHA256,LANG_INTERP,T02,DENY,DENY,rc=1,/usr/bin/id,0
+S19,redos8,STD_SHA256,LANG_INTERP,T02,DENY,DENY,rc=1:gawk: error: cannot open source file `/opt/zps_test/tmp/evil.awk' for reading: О,/usr/bin/id,0
 S20,redos8,STD_SHA256,LANG_INTERP,T06,DENY,DENY,EPERM/rc=2,/usr/bin/id,0
 S21,redos8,STD_SHA256,LD_SO_EXEC,T04,DENY,DENY,EPERM,/usr/bin/id,0
 S22,redos8,STD_SHA256,LD_SO_EXEC,T04,DENY,DENY,EPERM,/usr/bin/id,0
@@ -250,14 +250,14 @@ S08,redos8,EXT_HARDENED,ELF_UNTRUSTED,T01,DENY,DENY,EPERM,/usr/bin/id,0
 S09,redos8,EXT_HARDENED,ELF_UNTRUSTED,T01,DENY,DENY,EPERM,/usr/bin/id,0
 S10,redos8,EXT_HARDENED,ELF_UNTRUSTED,T01,DENY,DENY,EPERM,/usr/bin/id,0
 S11,redos8,EXT_HARDENED,SHELL_SCRIPT,T03,DENY,DENY,EPERM,/usr/bin/id,0
-S12,redos8,EXT_HARDENED,SHELL_SCRIPT,T03,DENY,DENY,rc=126,/usr/bin/id,0
-S13,redos8,EXT_HARDENED,SHELL_SCRIPT,T03,DENY,DENY,rc=126,/usr/bin/id,0
+S12,redos8,EXT_HARDENED,SHELL_SCRIPT,T03,DENY,DENY,rc=126:/bin/sh: /opt/zps_test/tmp/evil.sh: Операция не позволена,/usr/bin/id,0
+S13,redos8,EXT_HARDENED,SHELL_SCRIPT,T03,DENY,DENY,rc=126:/bin/bash: /opt/zps_test/tmp/evil_bash.sh: Операция не позволена,/usr/bin/id,0
 S14,redos8,EXT_HARDENED,SHELL_SCRIPT,T06,DENY,DENY,EPERM,/usr/bin/id,0
 S15,redos8,EXT_HARDENED,SHELL_SCRIPT,T09,DENY,DENY,EPERM,/usr/bin/id,0
 S16,redos8,EXT_HARDENED,LANG_INTERP,T02,DENY,DENY,EPERM,/usr/bin/id,0
 S17,redos8,EXT_HARDENED,LANG_INTERP,T02,DENY,DENY,EPERM/rc=2,/usr/bin/id,0
 S18,redos8,EXT_HARDENED,LANG_INTERP,T02,DENY,DENY,EPERM/rc=2,/usr/bin/id,0
-S19,redos8,EXT_HARDENED,LANG_INTERP,T02,DENY,DENY,rc=1,/usr/bin/id,0
+S19,redos8,EXT_HARDENED,LANG_INTERP,T02,DENY,DENY,rc=1:gawk: error: cannot open source file `/opt/zps_test/tmp/evil.awk' for reading: О,/usr/bin/id,0
 S20,redos8,EXT_HARDENED,LANG_INTERP,T06,DENY,DENY,EPERM/rc=2,/usr/bin/id,0
 S21,redos8,EXT_HARDENED,LD_SO_EXEC,T04,DENY,DENY,EPERM,/usr/bin/id,0
 S22,redos8,EXT_HARDENED,LD_SO_EXEC,T04,DENY,DENY,EPERM,/usr/bin/id,0
@@ -280,14 +280,14 @@ S08,redos8,EXT_STRICT,ELF_UNTRUSTED,T01,DENY,DENY,EPERM,/usr/bin/id,0
 S09,redos8,EXT_STRICT,ELF_UNTRUSTED,T01,DENY,DENY,EPERM,/usr/bin/id,0
 S10,redos8,EXT_STRICT,ELF_UNTRUSTED,T01,DENY,DENY,EPERM,/usr/bin/id,0
 S11,redos8,EXT_STRICT,SHELL_SCRIPT,T03,DENY,DENY,EPERM,/usr/bin/id,0
-S12,redos8,EXT_STRICT,SHELL_SCRIPT,T03,DENY,DENY,rc=126,/usr/bin/id,0
-S13,redos8,EXT_STRICT,SHELL_SCRIPT,T03,DENY,DENY,rc=126,/usr/bin/id,0
+S12,redos8,EXT_STRICT,SHELL_SCRIPT,T03,DENY,DENY,rc=126:/bin/sh: /opt/zps_test/tmp/evil.sh: Операция не позволена,/usr/bin/id,0
+S13,redos8,EXT_STRICT,SHELL_SCRIPT,T03,DENY,DENY,rc=126:/bin/bash: /opt/zps_test/tmp/evil_bash.sh: Операция не позволена,/usr/bin/id,0
 S14,redos8,EXT_STRICT,SHELL_SCRIPT,T06,DENY,DENY,EPERM,/usr/bin/id,0
 S15,redos8,EXT_STRICT,SHELL_SCRIPT,T09,DENY,DENY,EPERM,/usr/bin/id,0
 S16,redos8,EXT_STRICT,LANG_INTERP,T02,DENY,DENY,EPERM,/usr/bin/id,0
 S17,redos8,EXT_STRICT,LANG_INTERP,T02,DENY,DENY,EPERM/rc=2,/usr/bin/id,0
 S18,redos8,EXT_STRICT,LANG_INTERP,T02,DENY,DENY,EPERM/rc=2,/usr/bin/id,0
-S19,redos8,EXT_STRICT,LANG_INTERP,T02,DENY,DENY,rc=1,/usr/bin/id,0
+S19,redos8,EXT_STRICT,LANG_INTERP,T02,DENY,DENY,rc=1:gawk: error: cannot open source file `/opt/zps_test/tmp/evil.awk' for reading: О,/usr/bin/id,0
 S20,redos8,EXT_STRICT,LANG_INTERP,T06,DENY,DENY,EPERM/rc=2,/usr/bin/id,0
 S21,redos8,EXT_STRICT,LD_SO_EXEC,T04,DENY,DENY,EPERM,/usr/bin/id,0
 S22,redos8,EXT_STRICT,LD_SO_EXEC,T04,DENY,DENY,EPERM,/usr/bin/id,0

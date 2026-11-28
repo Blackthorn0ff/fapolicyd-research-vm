@@ -136,22 +136,29 @@ def evaluate_ofat(perf_path: Path):
         lev = stats.levene(*groups, center="median")
         fw, df1, df2, pw = welch_anova(groups)
         kw = stats.kruskal(*groups)
+        blk_groups = [np.array([by_c[cid][b * 5:(b + 1) * 5].mean() for b in range(6)]) for cid in CFG_ORDER]
+        fr = stats.friedmanchisquare(*blk_groups)
         print(f"  Тест Левена: W = {lev.statistic:.3f}, p = {lev.pvalue:.3e}")
         print(f"  ANOVA Уэлча: F_W({df1}; {df2:.1f}) = {fw:.2f}, p = {pw:.3e}")
         print(f"  Краскел – Уоллис: H = {kw.statistic:.2f}, p = {kw.pvalue:.3e}")
+        print(f"  Критерий Фридмана по B = 6 блокам: chi2_F(6) = {fr.statistic:.2f}, p = {fr.pvalue:.3e}")
 
-        pairs, t_pvals, u_pvals = [], [], []
+        pairs, t_pvals, u_pvals, b_pvals = [], [], [], []
+        blk_map = {cid: blk_groups[idx] for idx, cid in enumerate(CFG_ORDER)}
         for i in range(len(CFG_ORDER)):
             for j in range(i + 1, len(CFG_ORDER)):
                 c1, c2 = CFG_ORDER[i], CFG_ORDER[j]
                 tr = stats.ttest_ind(by_c[c1], by_c[c2], equal_var=False)
                 ur = stats.mannwhitneyu(by_c[c1], by_c[c2], alternative="two-sided")
+                br = stats.ttest_rel(blk_map[c1], blk_map[c2])
                 pairs.append((c1, c2, float(tr.statistic), float(tr.pvalue)))
                 t_pvals.append(float(tr.pvalue))
                 u_pvals.append(float(ur.pvalue))
+                b_pvals.append(float(br.pvalue))
 
         t_holm = holm_adjust(t_pvals)
         u_holm = holm_adjust(u_pvals)
+        b_holm = holm_adjust(b_pvals)
         key_pairs = {
             ("K1_NONE_8191", "K2_SIZE_8191"),
             ("K1_NONE_8191", "K3_SHA_8191"),
@@ -165,8 +172,8 @@ def evaluate_ofat(perf_path: Path):
         for idx, (c1, c2, tstat, praw) in enumerate(pairs):
             if (c1, c2) in key_pairs:
                 pct = (by_c[c2].mean() - by_c[c1].mean()) / by_c[c1].mean() * 100.0
-                print(f"    {c1} -> {c2}: {pct:+.1f} %, t = {tstat:.2f}, p_raw = {praw:.4g}, "
-                      f"p_Holm = {t_holm[idx]:.4g} (MW p_Holm = {u_holm[idx]:.4g})")
+                print(f"    {c1} -> {c2}: {pct:+.1f} %, t = {tstat:.2f}, p_Holm = {t_holm[idx]:.4g} "
+                      f"(MW p_Holm = {u_holm[idx]:.4g}; B=6 p_Holm = {b_holm[idx]:.4g})")
 
     with open(ROOT / "results" / "ofat_summary.csv", "w", newline="", encoding="utf-8") as fh:
         wr = csv.DictWriter(fh, fieldnames=list(summary_out[0].keys()))
@@ -180,13 +187,19 @@ def main():
     ap.add_argument("--perf", default=str(ROOT / "results" / "perf_ofat_raw.csv"))
     a = ap.parse_args()
     evaluate_probes(Path(a.probes))
+    v_path = ROOT / "results" / "strict_verification.csv"
+    if v_path.exists():
+        print("\n=== Контрольные проверки V01–V06 (обходы вне /tmp + регрессия uid=0 администрирования) ===")
+        for r in read_csv(v_path):
+            print(f"  {r['base']:6s} {r['config']:12s} {r['id']} ({r['cls']:18s}): exp={r['expected']:5s} act={r['actual']:5s}")
     evaluate_ofat(Path(a.perf))
-    q_path = ROOT / "results" / "queue_stress.csv"
-    if q_path.exists():
-        print("\n=== Стресс-тест межпоточной очереди буферизации q_size (Т12, 64 потока) ===")
-        for r in read_csv(q_path):
-            print(f"  {r['os_name']:6s} q_size={int(r['q_size']):3d}: max_depth={int(r['max_queue_depth']):3d}, "
-                  f"avg={float(r['avg_latency_us']):7.2f} мкс, client_err={r['client_errors']}, denied={r['daemon_denied']}")
+    q_sum = ROOT / "results" / "queue_stress_summary.csv"
+    if q_sum.exists():
+        print("\n=== Таблица 6. Стресс-тест внутренней межпоточной очереди q_size (B = 5 блоков, 64 потока) ===")
+        for r in read_csv(q_sum):
+            print(f"  {r['os_name']:6s} q_size={int(r['q_size']):3d}: max_depth={int(r['max_queue_depth']):2d}, "
+                  f"EPERM={float(r['eperm_mean']):5.1f}±{float(r['eperm_sd']):4.1f} ({float(r['eperm_pct_mean']):4.1f}%), "
+                  f"avg={float(r['latency_mean_us']):6.2f}±{float(r['latency_sd_us']):5.2f} мкс, denied={r['daemon_denied']}")
 
 
 if __name__ == "__main__":

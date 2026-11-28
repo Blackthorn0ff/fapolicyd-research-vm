@@ -1,0 +1,63 @@
+# Универсальный строгий профиль ЗПС fapolicyd (EXT_STRICT, v9)
+# В отличие от каталожных правил, не содержит привязки к тестовым путям стенда (/opt/zps_test)
+# и реализует принцип «белого списка» ФСТЭК России (приказы № 117, № 21, № 239):
+# 1. Запрещает недоверенный прямой запуск во временных ФС (/var/tmp, /tmp, /dev/shm) выше uid=0 (Т6, Т9).
+# 2. Разрешает perm=open пакетным менеджерам (rpm, apt-get, dnf) для работы с пакетной базой.
+# 3. Ограничивает uid=0 двусторонней проверкой allow perm=execute uid=0 trust=1 : trust=1.
+# 4. Переводит интерпретаторы Python и Awk на субъектный «белый список» (trust=1 + системные
+#    read-only каталоги /etc, /usr/share, locale/gconv + запрет всех прочих объектов trust=0),
+#    закрывая обход libmagic (.pyc, .awk) в любых пользовательских каталогах (/home, ~/.cache и др.).
+
+%languages=application/zip,application/x-bytecode.ocaml,application/x-bytecode.python,application/java-archive,text/x-java,application/x-java-applet,application/javascript,text/javascript,text/x-awk,text/x-gawk,text/x-lisp,application/x-elc,text/x-lua,text/x-m4,text/x-nftables,text/x-perl,text/x-php,text/x-script.python,text/x-python,text/x-R,text/x-ruby,text/x-script.guile,text/x-tcl,text/x-luatex,text/x-systemtap
+
+deny_audit perm=execute all : dir=/var/tmp/ trust=0
+deny_audit perm=execute all : dir=/tmp/ trust=0
+deny_audit perm=execute all : dir=/dev/shm/ trust=0
+
+allow perm=open exe=/usr/bin/rpm : all
+allow perm=open exe=/usr/bin/apt-get : all
+allow perm=open exe=/usr/bin/apt-cache : all
+allow perm=open exe=/usr/bin/python3.11 comm=dnf : all
+allow perm=open exe=/usr/bin/python3.11 comm=dnf-3 : all
+allow perm=open exe=/usr/bin/python3 comm=dnf : all
+
+deny_audit perm=any pattern=ld_so : all
+deny_audit perm=any all : ftype=application/x-bad-elf
+allow perm=open all : ftype=application/x-sharedlib trust=1
+deny_audit perm=open all : ftype=application/x-sharedlib
+
+allow perm=execute uid=0 trust=1 : trust=1
+allow perm=execute all : trust=1
+
+allow perm=open all : ftype=%languages trust=1
+deny_audit perm=any all : ftype=%languages
+allow perm=any all : ftype=text/x-shellscript trust=1
+deny_audit perm=any all : ftype=text/x-shellscript
+
+allow perm=open all : ftype=inode/x-empty
+allow perm=open exe=/usr/bin/python3.12 : trust=1
+allow perm=open exe=/usr/bin/python3.12 : dir=/etc/
+allow perm=open exe=/usr/bin/python3.12 : dir=/usr/share/
+allow perm=open exe=/usr/bin/python3.12 : dir=/usr/lib/locale/
+allow perm=open exe=/usr/bin/python3.12 : dir=/usr/lib64/locale/
+allow perm=open exe=/usr/bin/python3.12 : dir=/usr/lib64/gconv/
+deny_audit perm=open exe=/usr/bin/python3.12 : all
+
+allow perm=open exe=/usr/bin/python3.11 : trust=1
+allow perm=open exe=/usr/bin/python3.11 : dir=/etc/
+allow perm=open exe=/usr/bin/python3.11 : dir=/usr/share/
+allow perm=open exe=/usr/bin/python3.11 : dir=/usr/lib/locale/
+allow perm=open exe=/usr/bin/python3.11 : dir=/usr/lib64/locale/
+allow perm=open exe=/usr/bin/python3.11 : dir=/usr/lib64/gconv/
+deny_audit perm=open exe=/usr/bin/python3.11 : all
+
+allow perm=open exe=/usr/bin/gawk : trust=1
+allow perm=open exe=/usr/bin/gawk : dir=/etc/
+allow perm=open exe=/usr/bin/gawk : dir=/usr/share/
+allow perm=open exe=/usr/bin/gawk : dir=/usr/lib/locale/
+allow perm=open exe=/usr/bin/gawk : dir=/usr/lib64/locale/
+allow perm=open exe=/usr/bin/gawk : dir=/usr/lib64/gconv/
+deny_audit perm=open exe=/usr/bin/gawk : all
+
+deny_audit perm=execute all : all
+allow perm=open all : all
